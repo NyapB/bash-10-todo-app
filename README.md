@@ -1,6 +1,6 @@
 # Day 10: To-do App
 
-A terminal-based task manager written in Bash. It stores tasks in a pipe-delimited text file (id|status|priority|title) and lets you add, list, complete, and delete tasks from the command-line.
+A terminal-based task manager written in Bash. It stores tasks in a pipe-delimited text file (id|status|priority|title) and lets you add, list, complete, and delete tasks from the command line.
 
 ## Features
 
@@ -17,19 +17,11 @@ bash
 
 chmod +x todo.sh
 
-Use code with caution.
-
-Copy code text to clipboard.
-
 (Optional) Create an alias in your shell config so you can run todo from anywhere:
 
 bash
 
 alias todo="/path/to/todo.sh"
-
-Use code with caution.
-
-Copy code text to clipboard.
 
 ## Subcommands & Usage
 
@@ -52,10 +44,6 @@ Usage:
   ./todo.sh delete ID
   ./todo.sh help
 
-Use code with caution.
-
-Copy code text to clipboard.
-
 ## 2. add
 
 Creates a new task with a status of todo and increments the ID from the highest existing task ID (max + 1). Priority defaults to medium if -p is omitted.
@@ -71,10 +59,6 @@ Added task 1
 $ ./todo.sh add -p high Submit Day 9 fixes
 Added task 2
 
-Use code with caution.
-
-Copy code text to clipboard.
-
 ## 3. list
 
 Prints all tasks in aligned columns sorted by priority (high, medium, low). Prints No tasks found. when the file is empty.
@@ -89,10 +73,6 @@ ID   STATUS   PRIORITY  TITLE
 2    todo     high      Submit Day 9 fixes
 1    todo     medium    Read the awk chapter
 
-Use code with caution.
-
-Copy code text to clipboard.
-
 ## 4. done
 
 Marks the task with the matching ID as done.
@@ -104,10 +84,6 @@ bash
 
 $ ./todo.sh done 1
 Task 1 done
-
-Use code with caution.
-
-Copy code text to clipboard.
 
 ## 5. delete
 
@@ -121,10 +97,6 @@ bash
 $ ./todo.sh delete 1
 Task 1 deleted
 
-Use code with caution.
-
-Copy code text to clipboard.
-
 ## Custom Storage Path
 
 By default, tasks are stored at ~/.local/share/todo/todo.txt. To use a different file (for example, while testing), set TODO_FILE:
@@ -134,6 +106,9 @@ bash
 export TODO_FILE="/tmp/my_test_todos.txt"
 ./todo.sh add "Check backups"
 
-Use code with caution.
+## 👨🏽‍💻 Author
 
-Copy code text to clipboard.
+Nyap Becky Beri  
+Junior Fullstack Developer  
+[beribecky8@gmail.com]
+🌍 Based in Cameroon | Open to remote opportunities
