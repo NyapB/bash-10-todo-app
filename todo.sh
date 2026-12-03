@@ -86,15 +86,13 @@ cmd_add() {
     echo "Added task ${next_id}"
 }
 
-# Subcommand: List (Stub for Slice 2)
+# Subcommand: List
 cmd_list() {
     init_storage
     if [[ ! -s "$STORAGE_FILE" ]]; then
         echo "No tasks found."
         return
     fi
-    echo "--- Raw Storage Contents ---"
-    cat "$STORAGE_FILE"
 
 #print aligned headers
 printf "%-4s %-8s %-9s %s\n" "ID" "STATUS" "PRIORITY" "TITLE"
