@@ -1,6 +1,6 @@
 # Day 10: To-do App
 
-A terminal-based task manager written in Bash. It stores tasks in a pipe-delimited text file (id|status|priority|title) and lets you add, list, complete, and delete tasks from the command line.
+A terminal-based task manager written in Bash. It stores tasks in a pipe-delimited text file (id|status|priority|title) and lets you add, list, complete, and delete tasks from the command-line.
 
 ## Features
 
