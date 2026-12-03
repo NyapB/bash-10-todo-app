@@ -1,116 +1,139 @@
 # Day 10: To-do App
 
-A lightweight, terminal-native task management application designed for developers to manage their daily workflows directly inside their favorite shell environments.
+A terminal-based task manager written in Bash. It stores tasks in a pipe-delimited text file (id|status|priority|title) and lets you add, list, complete, and delete tasks from the command line.
 
 ## Features
 
-- Priority Sorting: Organizes tasks automatically by sorting high-priority items to the top.
-- Safe State Manipulation: Uses atomic operations with temporary files ( mv ) to update or purge items safely.
-- Robust Input Validation: Rejects delimiter injection (the  |  character) and invalid flag sequences.
-- Flexible Environment Overrides: Respects the  $TODO_FILE  environment variable configuration.
+* **Priority sorting**: Displays tasks sorted from high to low priority.
+* **Safe file updates**: Uses a .tmp file and mv when updating or deleting tasks.
+* **Input validation**: Rejects empty titles, titles containing |, unknown task IDs, and invalid -p priority values.
+* **Custom storage path**: Uses ~/.local/share/todo/todo.txt by default, or $TODO_FILE when set.
 
----
+## Setup
 
-## Installation & Setup
+Make the script executable:
 
-1. Make the script executable:
+bash
 
-```bash
-   chmod +x todo.sh
-   ```
+chmod +x todo.sh
 
-2.(Optional) Run the script globally by linking it to your local binary folder or alias it in your shell profile:
+Use code with caution.
 
-  ```bash
-   alias todo=" ./todo.sh "
-   ```
+Copy code text to clipboard.
 
----
+(Optional) Create an alias in your shell config so you can run todo from anywhere:
+
+bash
+
+alias todo="/path/to/todo.sh"
+
+Use code with caution.
+
+Copy code text to clipboard.
 
 ## Subcommands & Usage
 
-### 1. help Displays the usage banner and command flags
+## 1. help
 
-- syntax: ./todo.sh help (or --help , -h )
-- Example:
+Displays the usage instructions and available subcommands.
 
-    ```bash
-    \$ ./todo.sh help
-    todo.sh - A terminal-based task manager
+* Syntax: ./todo.sh help (or --help, -h)
+* Example:
 
-    Usage:
-      ./todo.sh add [-p low|medium|high] TITLE
-      ./todo.sh list
-      ./todo.sh done ID
-      ./todo.sh delete ID
-      ./todo.sh help
-    ```
+bash
 
-### 2. add
+$ ./todo.sh help
+todo.sh - A terminal-based task manager
 
-Creates a new task. Assigns a status of `todoand increments the ID automatically from the highest current record.
+Usage:
+  ./todo.sh add [-p low|medium|high] TITLE
+  ./todo.sh list
+  ./todo.sh done ID
+  ./todo.sh delete ID
+  ./todo.sh help
 
-- Syntax: ./todo.sh add [-p low|medium|high] TITLE `
+Use code with caution.
 
-- Examples:
+Copy code text to clipboard.
 
-    ```bash
-    \$ ./todo.sh add Read the awk chapter
-    Added task 1
+## 2. add
 
-    \$ ./todo.sh add -p high Submit Day 9 fixes
-    Added task 2
-    ```
+Creates a new task with a status of todo and increments the ID from the highest existing task ID (max + 1). Priority defaults to medium if -p is omitted.
 
-### 3. list
+* Syntax: ./todo.sh add [-p low|medium|high] TITLE
+* Examples:
 
-Prints all tracking rows organized in clean, space-aligned columns. High-priority tasks always float to the top of the output table regardless of creation order. If no entries exist, a friendly fallback notice is shown.
+bash
 
-- Syntax: ./todo.sh list (or invoke ./todo.sh without arguments)
+$ ./todo.sh add Read the awk chapter
+Added task 1
 
--Example:
+$ ./todo.sh add -p high Submit Day 9 fixes
+Added task 2
 
-```bash
-    \$ ./todo.sh list
-    ID   STATUS   PRIORITY  TITLE
-    2    todo     high      Submit Day 9 fixes
-    1    todo     medium    Read the awk chapter
-```
+Use code with caution.
 
-### 4. done
+Copy code text to clipboard.
 
-Marks a specific task item as completed by swapping its internal status state string to done.
+## 3. list
 
-- Syntax: ./todo.sh done ID
-- Example:
+Prints all tasks in aligned columns sorted by priority (high, medium, low). Prints No tasks found. when the file is empty.
 
-    ```bash
-    \$ ./todo.sh done 1
-    Task 1 done
-    ```
+* Syntax: ./todo.sh list (or ./todo.sh with no arguments)
+* Example:
 
-### 5. delete
+bash
 
-Completely scrubs and drops a target line path row entirely from the underlying system storage.
+$ ./todo.sh list
+ID   STATUS   PRIORITY  TITLE
+2    todo     high      Submit Day 9 fixes
+1    todo     medium    Read the awk chapter
 
-Syntax: ./todo.sh delete ID
-Example:
+Use code with caution.
 
-```bash
-    \$ ./todo.sh delete 1
-    Task 1 deleted
-```
+Copy code text to clipboard.
 
----
+## 4. done
 
-## Custom Database Storage Overrides
+Marks the task with the matching ID as done.
 
-By default, data saves inside the user workspace folder path:
-~/.local/share/todo/todo.txt
+* Syntax: ./todo.sh done ID
+* Example:
 
-To point data manipulation pipelines to an alternative sandbox environment dynamically, export the $TODO_FILE path sequence:
+bash
 
-```bash
-export TODO_FILE=" /tmp/my_test_todos.txt "
-./todo.sh add " Run production database stress checks "
-```
+$ ./todo.sh done 1
+Task 1 done
+
+Use code with caution.
+
+Copy code text to clipboard.
+
+## 5. delete
+
+Deletes the task with the matching ID from the storage file.
+
+* Syntax: ./todo.sh delete ID
+* Example:
+
+bash
+
+$ ./todo.sh delete 1
+Task 1 deleted
+
+Use code with caution.
+
+Copy code text to clipboard.
+
+## Custom Storage Path
+
+By default, tasks are stored at ~/.local/share/todo/todo.txt. To use a different file (for example, while testing), set TODO_FILE:
+
+bash
+
+export TODO_FILE="/tmp/my_test_todos.txt"
+./todo.sh add "Check backups"
+
+Use code with caution.
+
+Copy code text to clipboard.
