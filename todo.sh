@@ -41,10 +41,10 @@ cmd_add() {
     local opt
     OPTIND=1
 
-    while getopts :p: opt:; do
+    while getopts :p: opt; do
         case $opt in
             p)
-                priority="#OPTARG"
+                priority="$OPTARG"
                 ;;
             *)
                 die "Usage: add [-p low|medium|high] TITLE"
